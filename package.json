@@ -17,18 +17,18 @@
     "start": "cross-env NODE_ENV=production concurrently \"npm run start:server\" \"npm run start:client\"",
     "start:server": "node index.js",
     "start:client": "npm run build",
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev": "cross-env NODE_ENV=development concurrently \"npm run dev:server\" \"npm run start:client\"",
     "dev:server": "node index.js",
     "dev:client": "npm run watch",
-    "build": "parcel build src/client/main.html src/client/subPage.html ",
-    "watch": "parcel watch src/client/main.html src/client/subPage.html  --no-hmr"
+    "build": "parcel build src/client/main.html src/client/subPage.html",
+    "watch": "parcel watch src/client/main.html src/client/subPage.html --no-hmr"
   },
   "devDependencies": {
     "@parcel/packager-raw-url": "^2.16.4",
     "@parcel/resolver-glob": "^2.16.4",
     "@parcel/transformer-jsonld": "^2.16.4",
     "@parcel/transformer-webmanifest": "^2.16.4",
-    "concurrently": "^10.0.6",
+    "concurrently": "^10.0.7",
     "cross-env": "^10.1.0",
     "parcel": "^2.16.4",
     "parcel-namer-rewrite": "^2.16.4",
@@ -40,7 +40,7 @@
     "flag-icons": "^7.6.0",
     "fuse.js": "^7.5.0",
     "helmet": "^8.3.0",
-    "isomorphic-dompurify": "^4.6.0",
+    "isomorphic-dompurify": "^4.7.0",
     "sweetalert2": "^11.26.25",
     "tippy.js": "^6.3.7"
   }

@@ -23,17 +23,22 @@ async function init() {
     HOST = "https://localhost:7073/";
   }
 
+  const self = await getSelf();
+  updateHTML(self);
+}
+
+function updateHTML(self) {
   const container = document.getElementById("steamAccount");
   const redirect = document.getElementById("steamRedirect");
   const account = container.getElementsByClassName("steamAccount")[0];
-  const self = await getSelf();
   if (!self) {
-    account.classList.add("hidden");
+    if (!account.classList.contains("hidden")) account.classList.add("hidden");
     redirect.classList.remove("hidden");
     redirect.href = `${HOST}steam/login?redirectUrl=${window.location.href}`;
   } else {
     account.classList.remove("hidden");
-    redirect.classList.add("hidden");
+    if (!redirect.classList.contains("hidden"))
+      redirect.classList.add("hidden");
 
     account
       .getElementsByClassName("steamSmall")[0]
@@ -59,6 +64,17 @@ export function getAvatar(id) {
 }
 
 export async function getSelf() {
+  try {
+    const self = await internal_getSelf();
+    updateHTML(self);
+    return self;
+  } catch (ex) {
+    console.error(ex);
+    return null;
+  }
+}
+
+async function internal_getSelf() {
   try {
     const res = await fetch(ME.replace("[host]", HOST), {
       credentials: "include",

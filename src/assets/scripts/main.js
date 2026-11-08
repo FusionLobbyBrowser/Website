@@ -166,6 +166,34 @@ async function fetchAndCreateLobbies() {
           setURLParams();
 
           timeFromResponse(refresh, json.date);
+          const refreshErr = document.getElementById("refreshError");
+          const now = Date.now() / 1000;
+          const serverErrMsg =
+            "It seems like an unexpected error has halted the checking of available lobbies by the server! Contact the developer using the means written in the FAQ.";
+          const serverErr = now - json.date >= 10 * 60;
+          if (serverErr) {
+            refreshErr.classList.remove("hidden");
+            createToolTip(refreshErr, serverErrMsg);
+          } else {
+            refreshErr.classList.add("hidden");
+          }
+
+          if (Math.abs(json.current_time - now) >= 5) {
+            refreshErr.classList.remove("hidden");
+            if (serverErr)
+              createToolTip(
+                refreshErr,
+                serverErrMsg +
+                  "<br>Also seems like your time is not synchronized correctly, make sure to synchronize the time to be up-to-date to receive up-to-date lobbies as soon as possible!",
+              );
+            else
+              createToolTip(
+                refreshErr,
+                "It seems like your time is not synchronized correctly, make sure to synchronize the time to be up-to-date to receive up-to-date lobbies as soon as possible!",
+              );
+          } else if (!serverErr) {
+            refreshErr.classList.add("hidden");
+          }
 
           if (json.lobbies != null) {
             let lobbies = json.lobbies;
@@ -1655,6 +1683,8 @@ function collapsableMenus() {
 }
 
 document.getElementById("javascriptRequired").classList.add("hidden");
+document.getElementById("refreshButton").classList.remove("hidden");
+document.getElementById("settingsButton").classList.remove("hidden");
 adjustTheme();
 
 if (document.readyState !== "loading") init();

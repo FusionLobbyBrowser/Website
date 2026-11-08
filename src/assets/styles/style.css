@@ -905,6 +905,10 @@ a > .textIcon {
   text-align: center;
 }
 
+.errorColor {
+  color: var(--flb-error-color);
+}
+
 #mainContent {
   display: -webkit-box;
   display: -ms-flexbox;
