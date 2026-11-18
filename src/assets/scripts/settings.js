@@ -421,6 +421,7 @@ export let settings = [
       "shooting",
       "shooter",
       { word: "rp", type: "whole-word" },
+      "darkrp",
       "war",
       "roleplay",
       "cops",
@@ -691,6 +692,7 @@ export let settings = [
     storeAsJSON: true,
   },
   // Filtering
+  // TODO: add a pop up notifying the person about the contents possibly shown (prevent children from unchecking this) and improve NSFW filters
   {
     id: "censorNSFW",
     category: "Filtering",

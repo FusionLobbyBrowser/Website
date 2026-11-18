@@ -628,7 +628,7 @@ async function createLobby(lobby, signal, hidden) {
   const levelTitle = lobbyElem.getElementsByClassName("levelTitle")[0];
 
   function verifyNSFW(x) {
-    if (thumb.nsfw == true && isToggleChecked("hideNSFWLobbies")) {
+    if (x.nsfw == true && isToggleChecked("hideNSFWLobbies")) {
       hidden = true;
       lobbyElem.setAttribute("filteredout", true);
     }
@@ -997,7 +997,7 @@ async function displayInfo(lobby, signal) {
       let thumbRes;
       function verifyNSFW(x) {
         thumbRes = x;
-        censorModTitle(avatarTitle, player.avatarModID, avatar, thumb.nsfw);
+        censorModTitle(avatarTitle, player.avatarModID, avatar, x.nsfw);
       }
 
       const thumb = setThumbnail(
