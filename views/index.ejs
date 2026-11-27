@@ -51,7 +51,7 @@
                   <meta property="og:type" content="website" />
                   <meta property="og:url" content="https://<%= host %>/" />
                   <meta property="og:description"
-                    content="Lobby on <%= lobby.lobbyPlatform %> with <%= lobby.lobbyPlayerCount %>/<%= lobby.maxPlayers %> players. Hosted by <%= lobby.lobbyHostName %> on level '<%= lobby.levelTitle %>'." />
+                    content="Lobby on <%= lobby.lobbyPlatform %> with <%= lobby.playerCount %>/<%= lobby.maxPlayers %> players. Hosted by <%= lobby.lobbyHostName %> on level '<%= lobby.levelTitle %>'." />
                   <meta name="theme-color" content="#ffffff">
 
                   <!-- Twitter -->
@@ -59,7 +59,7 @@
                   <meta name="twitter:url" content="https://<%= host %>/">
                   <meta name="twitter:title" content="[FLB] <%= lobby.lobbyName %>">
                   <meta name="twitter:description"
-                    content="Lobby on <%= lobby.lobbyPlatform %> with <%= lobby.lobbyPlayerCount %>/<%= lobby.maxPlayers %> players. Hosted by <%= lobby.lobbyHostName %> on level '<%= lobby.levelTitle %>'.">
+                    content="Lobby on <%= lobby.lobbyPlatform %> with <%= lobby.playerCount %>/<%= lobby.maxPlayers %> players. Hosted by <%= lobby.lobbyHostName %> on level '<%= lobby.levelTitle %>'.">
 
                   <% } else { %>
                     <!-- Discord Embed-->
