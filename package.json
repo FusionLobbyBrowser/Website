@@ -40,8 +40,8 @@
     "flag-icons": "^7.6.0",
     "fuse.js": "^7.5.0",
     "helmet": "^8.3.0",
-    "isomorphic-dompurify": "^4.7.0",
-    "sweetalert2": "^11.26.25",
+    "isomorphic-dompurify": "^4.9.0",
+    "sweetalert2": "^11.26.26",
     "tippy.js": "^6.3.7"
   }
 }

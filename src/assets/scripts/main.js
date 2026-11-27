@@ -1737,7 +1737,7 @@ async function init() {
   }
 
   if (window.location.pathname.startsWith("/join/")) {
-    const embed = document.getElementById("discord:component-embed");
+    const embed = document.getElementsByTagName("head")[0];
     if (embed) {
       const code = embed.getAttribute("data-lobby-code");
       const platform = embed.getAttribute("data-lobby-platform");
