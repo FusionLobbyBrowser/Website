@@ -749,6 +749,7 @@ a > .textIcon {
 }
 
 /* Discord rich element */
+/* TODO: Rework this terrible piece of shit */
 
 @media (max-width: 600px) {
   .discord {
