@@ -379,6 +379,7 @@ export let settings = [
       },
     ],
     defaultValue: "Players",
+    recreateLobbies: true,
   },
   {
     id: "sortOrder",
@@ -397,6 +398,7 @@ export let settings = [
       },
     ],
     defaultValue: "Descending",
+    recreateLobbies: true,
   },
   {
     id: "theme",
@@ -430,6 +432,15 @@ export let settings = [
     name: "Auto Refresh",
     icon: "fa-solid fa-arrows-rotate fa-spin",
     defaultValue: false,
+  },
+  {
+    id: "unityRichText",
+    category: "General",
+    type: "toggle",
+    name: "Unity Rich Text",
+    icon: "fa-solid fa-fill",
+    defaultValue: true,
+    recreateLobbies: true,
   },
   {
     id: "filterCount",
@@ -733,6 +744,7 @@ export let settings = [
     name: "Censor NSFW",
     icon: "fa-solid fa-lock",
     defaultValue: true,
+    recreateLobbies: true,
   },
   {
     id: "hideNSFWLobbies",
@@ -741,6 +753,7 @@ export let settings = [
     name: "Hide NSFW Lobbies",
     icon: "fa-solid fa-shield",
     defaultValue: true,
+    recreateLobbies: true,
   },
   // Steam Settings
   {
@@ -750,6 +763,7 @@ export let settings = [
     name: "Prioritize Lobbies /w Friends",
     icon: "fa-solid fa-arrow-up",
     defaultValue: true,
+    recreateLobbies: true,
   },
   {
     id: "prioritizeFriendsOnlyLobbies",
@@ -758,6 +772,7 @@ export let settings = [
     name: "Prioritize Friends Only Lobbies",
     icon: "fa-solid fa-arrow-up",
     defaultValue: true,
+    recreateLobbies: true,
   },
   {
     id: "displayInLobby",

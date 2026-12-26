@@ -1269,7 +1269,11 @@ function colorPermission(perm) {
 }
 
 function convert(text) {
-  return DOMPurify.sanitize(converter.unity2html(text));
+  return DOMPurify.sanitize(
+    isToggleChecked("unityRichText")
+      ? converter.unity2html(text)
+      : Converter.removeRichText(text),
+  );
 }
 
 // DOES NOT sanitize!!!
@@ -1693,6 +1697,15 @@ function settingsEvent() {
       if (setting.lobbyFilter) {
         filterBadges();
         await updateFilters();
+      } else if (setting.recreateLobbies) {
+        filterBadges();
+        console.log("[Filters] Creating lobbies");
+        if (fullyLoaded && !refreshing) {
+          if (lobbiesSignal) lobbiesSignal.abort();
+          const controller = new AbortController();
+          lobbiesSignal = controller;
+          await createLobbies(controller?.signal);
+        }
       }
     }
   });
@@ -1744,6 +1757,7 @@ async function init() {
 
   createGamemodes();
   settingsInit();
+  settingsEvent();
   addEventListener("theme", adjustTheme);
   const params = new URLSearchParams(window.location.search);
   if (params.has(LOBBY_PARAM)) {
@@ -1781,17 +1795,6 @@ async function init() {
   collapsableMenus();
 
   // Do not require lobby list to be created again
-
-  settingsEvent();
-
-  // Require the lobby list to be created again
-  filterEvent("prioritizeLobbiesWithFriends", true);
-  filterEvent("prioritizeFriendsOnlyLobbies", true);
-  filterEvent("highlightFriends", true);
-  filterEvent("censorNSFW", true);
-  filterEvent("sort", true);
-  filterEvent("sortOrder", true);
-  filterEvent("hideNSFWLobbies", true);
 
   clickEvent("refreshButton", async () => await fetchAndCreateLobbies());
   clickEvent("info-close", () => hideShow(true));
