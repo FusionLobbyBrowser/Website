@@ -53,15 +53,16 @@
   <link rel="manifest" href="/manifest.json" />
 
   <!-- Scripts & Styles -->
+  <% if(isDev()==true) { %>
+    <script src="<%= hmr() %>" type="module" crossorigin="anonymous"></script>
+    <% } %>
+      <script src="<%= asset('subPage.js') %>" type="module" crossorigin="anonymous"></script>
 
-  <!-- Internal -->
-  <script src="<%= asset('subPage.js') %>" type="module" crossorigin="anonymous"></script>
-
-  <link rel="stylesheet" href="<%= asset('style.css') %>" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/fontawesome.css" crossOrigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/brands.css" crossOrigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/regular.css" crossOrigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/solid.css" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="<%= asset('style.css') %>" crossorigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/fontawesome.css" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/brands.css" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/regular.css" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/solid.css" crossOrigin="anonymous" />
 </head>
 
 <body>

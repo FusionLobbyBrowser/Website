@@ -707,7 +707,25 @@ async function createLobby(lobby, signal, hidden) {
   });
   for (const p of players) {
     const n = getName(p).name.trim();
-    tooltip += `<p class="playerTooltip">${n}</p>`;
+    let permIcon = "";
+    switch (p.permissionLevel) {
+      case -1:
+        permIcon = "fa-user-minus";
+        break;
+      case 0:
+        permIcon = "fa-user";
+        break;
+      case 1:
+        permIcon = "fa-gavel";
+        break;
+      case 2:
+        permIcon = "fa-crown";
+        break;
+      default:
+        permIcon = "fa-question";
+        break;
+    }
+    tooltip += `<p class="playerTooltip"><i class="fas ${permIcon} textIcon"></i>${n}</p>`;
   }
 
   createToolTip(playerCount, tooltip, "bottom", "100vw");
@@ -1163,8 +1181,12 @@ async function createPlayerView(player, thumbnail, platform) {
           .setAttribute("class", `fi fi-${req.countryCode.toLowerCase()}`);
       else
         username.getElementsByClassName("textIcon")[0].classList.add("hidden");
-      if (req.accountCreatedDate && req.profileVisibility == 3) {
-        const date = new Date(req.accountCreatedDate);
+      if (
+        req.accountCreatedDate &&
+        req.accountCreatedDate > 0 &&
+        req.profileVisibility == 3
+      ) {
+        const date = new Date(req.accountCreatedDate * 1000);
         var yyyy = date.getFullYear();
         var mm = date.getMonth() + 1;
         var dd = date.getDate();
@@ -1175,6 +1197,9 @@ async function createPlayerView(player, thumbnail, platform) {
           .getElementsByClassName("steamAdditionalInfo")[0]
           .classList.add("hidden");
       }
+    } else {
+      view.getElementsByClassName("steamProfile")[0].classList.add("hidden");
+      view.getElementsByClassName("steamDetail")[0].classList.add("hidden");
     }
   } else {
     view.getElementsByClassName("steamProfile")[0].classList.add("hidden");
@@ -1678,6 +1703,9 @@ function collapsableMenus() {
   for (const menu of menus) {
     menu.addEventListener("click", () => {
       menu.classList.toggle("collapsed");
+      var content = menu.nextElementSibling;
+      if (content.style.maxHeight) content.style.maxHeight = null;
+      else content.style.maxHeight = content.scrollHeight + "px";
     });
   }
 }

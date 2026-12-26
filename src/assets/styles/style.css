@@ -455,7 +455,6 @@ ul {
   text-align: center;
 }
 
-div:has(> .notice),
 #lobbies:has(> .notice) {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -537,6 +536,11 @@ div:has(> .notice),
   -moz-transition: 0.5s;
   -ms-transition: 0.5s;
   -o-transition: 0.5s;
+}
+
+#refreshError:is(.hidden) {
+  width: 0;
+  height: 0;
 }
 
 #notFound {
@@ -632,12 +636,23 @@ div:has(> .notice),
   gap: 0.5em;
 }
 
+#lobbiesInfo:has(p) {
+  margin-bottom: 0.25em;
+}
+
 #lobbiesInfo > p {
   color: var(--flb-gray-color);
   text-align: center;
   margin-top: 0.25em;
-  margin-bottom: 0.25em;
+  margin-bottom: 0;
   font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  #lobbiesInfo {
+    flex-wrap: wrap;
+    flex: 1 0 50%;
+  }
 }
 
 .gamemodeIcon:before,
@@ -815,6 +830,12 @@ a > .textIcon {
   .serverIcon,
   .serverDescription {
     margin-bottom: 0.25em;
+  }
+
+  .serverDescription {
+    white-space: normal;
+    text-wrap: wrap;
+    width: 90%;
   }
 }
 
@@ -1489,6 +1510,15 @@ a > .textIcon {
   min-height: 1rem;
 }
 
+.collapsable > button > :first-child {
+  color: var(--flb-paragraph-color);
+  transition: 0.5s;
+}
+
+.collapsable > button:hover > :first-child {
+  color: var(--flb-invisible-link-hover-color);
+}
+
 .collapsable > button.collapsed > :first-child:after {
   font-family: "Font Awesome 7 Free";
   font-weight: 900;
@@ -1503,8 +1533,11 @@ a > .textIcon {
   --fa-style: 900;
   margin-left: 0.25em;
 }
-.collapsable > button:not(.collapsed) + div {
-  display: none;
+
+.collapsable > div {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
 }
 
 .collapsable > button > h3,
@@ -1608,6 +1641,10 @@ button {
   transition: 0.65s;
 }
 
+button:disabled:hover {
+  cursor: not-allowed;
+}
+
 button:hover {
   cursor: pointer;
   background-color: var(--flb-primary-input-hover-background-color);
@@ -1705,6 +1742,16 @@ button:hover {
   -webkit-box-pack: center;
   -ms-flex-pack: center;
   justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .permissionsList {
+    width: 85%;
+  }
+
+  .permissionItem > span {
+    display: block;
+  }
 }
 
 .permissionsCollapsable {
@@ -2134,6 +2181,11 @@ input[type="range"]::-moz-range-thumb {
   -moz-appearance: none;
 }
 
+input[type="range"]::-webkit-slider-thumb:hover,
+input[type="range"]::-moz-range-thumb:hover {
+  cursor: pointer;
+}
+
 /* Steam Profile */
 
 .logout {
@@ -2263,6 +2315,8 @@ input[type="range"]::-moz-range-thumb {
   -ms-flex-direction: column;
   flex-direction: column;
   gap: 0.25em;
+  flex: 0 1 auto;
+  height: 100%;
 }
 
 .friendsContainer > .steamAccount {

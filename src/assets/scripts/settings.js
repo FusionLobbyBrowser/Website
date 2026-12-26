@@ -17,6 +17,8 @@ let initialized = false;
 let friendsAnyDisplayed = false;
 export let areFriendsFetched = false;
 
+let steamCreate = null;
+
 let categories = [
   {
     name: "General",
@@ -113,10 +115,21 @@ let categories = [
           list.childNodes.forEach((x) => {
             if (x.classList.contains("steamAccount")) x.classList.add("hidden");
           });
+
+          if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+            var content = container.querySelector("div");
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
         }
 
         const notices = list.getElementsByClassName("notice");
-        if (notices && notices.length > 0) for (const n of notices) n.remove();
+        if (notices && notices.length > 0) {
+          for (const n of notices) n.remove();
+          if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+            var content = container.querySelector("div");
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        }
 
         const self = await getSelf();
         if (!self) {
@@ -180,11 +193,19 @@ let categories = [
             elem.classList.add("hidden");
             avatar.loading = "lazy";
             avatar.fetchpriority = "low";
+            if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+              var content = container.querySelector("div");
+              content.style.maxHeight = content.scrollHeight + "px";
+            }
           } else {
             elem.classList.remove("hidden");
             avatar.loading = "eager";
             avatar.fetchpriority = "auto";
             friendsAnyDisplayed = true;
+            if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+              var content = container.querySelector("div");
+              content.style.maxHeight = content.scrollHeight + "px";
+            }
           }
           elem.setAttribute("steamid", f.steamId);
           avatar.width = 32;
@@ -274,14 +295,26 @@ let categories = [
               : "Seems like nobody's playing anything right now",
             "fas fa-face-frown",
           );
+          if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+            var content = container.querySelector("div");
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
         } else {
           const notices = list.getElementsByClassName("notice");
-          if (notices && notices.length > 0)
+          if (notices && notices.length > 0) {
             for (const n of notices) n.remove();
+            if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+              var content = container.querySelector("div");
+              content.style.maxHeight = content.scrollHeight + "px";
+            }
+          }
         }
         areFriendsFetched = true;
         window.dispatchEvent(new CustomEvent("onfriendslistfetched", {}));
       }
+
+      steamCreate = create;
+
       create(true);
 
       setInterval(counter, 1000);
@@ -733,7 +766,9 @@ export let settings = [
     name: "Only Display Friends in Lobby",
     icon: "fa-solid fa-play",
     defaultValue: true,
-    callback: () => init(),
+    callback: async () => {
+      if (steamCreate != null) await steamCreate(false);
+    },
   },
   {
     id: "highlightFriends",
@@ -1131,7 +1166,13 @@ function notice(
   colorVariable = "--flb-gray-color",
 ) {
   const notices = div.getElementsByClassName("notice");
-  if (notices && notices.length > 0) for (const n of notices) n.remove();
+  if (notices && notices.length > 0) {
+    for (const n of notices) n.remove();
+    if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+      var content = div.parentElement;
+      content.style.maxHeight = content.scrollHeight + "px";
+    }
+  }
 
   const toCopy = document.getElementById("noticeToCopy");
   const notice = toCopy.cloneNode(true);
@@ -1208,12 +1249,20 @@ export function setFriendsInLobby(friends) {
         );
       friendsAnyDisplayed = true;
       anyVisible = true;
+      if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+        var content = friendListElem.parentElement;
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
     } else if (x.hasAttribute("overridenInfo")) {
       userStatus = Number(x.getAttribute("userStatus"));
       additionalInfo.style.color = `var(--flb-status${userStatus}-color)`;
       x.style.order = order.findIndex((y) => y == userStatus) + 1;
       additionalInfo.textContent = x.getAttribute("infoText");
       btnContainer.classList.add("hidden");
+      if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+        var content = friendListElem.parentElement;
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
     }
 
     if (userStatus != -1) {
@@ -1226,7 +1275,13 @@ export function setFriendsInLobby(friends) {
         avatar.loading = "eager";
         avatar.fetchpriority = "auto";
         const notices = friendListElem.getElementsByClassName("notice");
-        if (notices && notices.length > 0) for (const n of notices) n.remove();
+        if (notices && notices.length > 0) {
+          for (const n of notices) n.remove();
+          if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+            var content = friendListElem.parentElement;
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        }
       }
     }
   });
@@ -1238,6 +1293,7 @@ export function setFriendsInLobby(friends) {
   if (!anyVisible && friends && friends.length > 0) {
     const notices = friendListElem.getElementsByClassName("notice");
     if (notices && notices.length > 0) for (const n of notices) n.remove();
+
     notice(
       friendListElem,
       "Nobody's there",
@@ -1246,6 +1302,10 @@ export function setFriendsInLobby(friends) {
         : "Seems like nobody's playing anything right now",
       "fas fa-face-frown",
     );
+    if (categories.find((x) => x.name == "Friends" && x.expanded)) {
+      var content = friendListElem.parentElement;
+      content.style.maxHeight = content.scrollHeight + "px";
+    }
   }
 }
 
@@ -1345,9 +1405,11 @@ function createCategory(category) {
   wrapper.setAttribute("id", getCategoryId(category));
   const button = document.createElement("button");
   button.classList.add("textButton");
-  if (category.expanded) button.classList.add("collapsed");
   button.addEventListener("click", () => {
     button.classList.toggle("collapsed");
+    var content = button.nextElementSibling;
+    if (content.style.maxHeight) content.style.maxHeight = null;
+    else content.style.maxHeight = content.scrollHeight + "px";
     category.expanded = !category.expanded;
   });
   const title = document.createElement("h3");
@@ -1357,6 +1419,12 @@ function createCategory(category) {
   wrapper.appendChild(button);
   button.appendChild(title);
   wrapper.appendChild(div);
+
+  if (category.expanded) {
+    button.classList.add("collapsed");
+    var content = button.nextElementSibling;
+    content.style.maxHeight = content.scrollHeight + "px";
+  }
 
   return wrapper;
 }
@@ -1390,6 +1458,11 @@ function setupCategory(val) {
     fillCategory(val);
   } else {
     val.customHandler(cat);
+  }
+
+  if (val.expanded) {
+    var content = cat.querySelector("div");
+    content.style.maxHeight = content.scrollHeight + "px";
   }
 }
 
@@ -1473,6 +1546,10 @@ function createSetting(val) {
   );
 
   category.appendChild(wrapper);
+  if (categories.find((x) => x.name == val.category && x.expanded)) {
+    var content = category.parentElement.querySelector("div");
+    content.style.maxHeight = content.scrollHeight + "px";
+  }
 }
 
 export function setSetting(setting, value, old = null) {
@@ -1556,7 +1633,12 @@ export function addSetting(setting) {
 export function removeSetting(settingId) {
   const s = settings.find((x) => x.id == settingId);
   if (!settingId || !s) return;
-  if (s.elem) s.elem.remove();
+  if (s.elem) {
+    const content = s.elem.parentElement;
+    s.elem.remove();
+    if (categories.find((x) => x.name == s.category && x.expanded))
+      content.style.maxHeight = content.scrollHeight + "px";
+  }
   settings = settings.filter((x) => x.id != settingId);
 }
 

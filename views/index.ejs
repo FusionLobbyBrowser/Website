@@ -141,16 +141,17 @@
                         <% } %>
 
                           <!-- Scripts & Styles -->
+                          <% if(isDev()==true) { %>
+                            <script src="<%= hmr() %>" type="module" crossorigin="anonymous"></script>
+                            <% } %>
+                              <script src="<%= asset('index.js') %>" type="module" crossorigin="anonymous"></script>
 
-                          <!-- Internal -->
-                          <script src="<%= asset('index.js') %>" type="module" crossorigin="anonymous"></script>
+                              <link rel="stylesheet" href="<%= asset('style.css') %>" crossorigin="anonymous" />
 
-                          <link rel="stylesheet" href="<%= asset('style.css') %>" crossorigin="anonymous" />
-
-                          <link rel="stylesheet" href="/fa/css/fontawesome.css" crossOrigin="anonymous" />
-                          <link rel="stylesheet" href="/fa/css/brands.css" crossOrigin="anonymous" />
-                          <link rel="stylesheet" href="/fa/css/regular.css" crossOrigin="anonymous" />
-                          <link rel="stylesheet" href="/fa/css/solid.css" crossOrigin="anonymous" />
+                              <link rel="stylesheet" href="/fa/css/fontawesome.css" crossOrigin="anonymous" />
+                              <link rel="stylesheet" href="/fa/css/brands.css" crossOrigin="anonymous" />
+                              <link rel="stylesheet" href="/fa/css/regular.css" crossOrigin="anonymous" />
+                              <link rel="stylesheet" href="/fa/css/solid.css" crossOrigin="anonymous" />
       </head>
 
   <body>
@@ -331,7 +332,8 @@
             <p id="noFiltersText">No filters applied!</p>
           </div>
         </div>
-        <p id="javascriptRequired">This site requires JavaScript to be enabled. If you are sure that is not the case,
+        <p id="javascriptRequired">This site requires JavaScript to be enabled. If you are sure that it is enabled and
+          still see this,
           check the console for errors and contact the developer (FAQ)!</p>
         <div id="popupBackground" class="hidden"></div>
         <div id="mainContent" role="main">

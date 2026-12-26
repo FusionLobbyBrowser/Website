@@ -3,10 +3,19 @@ else window.addEventListener("DOMContentLoaded", init);
 
 function init() {
   adjustTheme();
+  collapsableMenus();
+}
+
+function collapsableMenus() {
   const menus = document.querySelectorAll('[data-toggle="collapse"]');
-  menus.forEach((menu) =>
-    menu.addEventListener("click", () => menu.classList.toggle("collapsed")),
-  );
+  for (const menu of menus) {
+    menu.addEventListener("click", () => {
+      menu.classList.toggle("collapsed");
+      var content = menu.nextElementSibling;
+      if (content.style.maxHeight) content.style.maxHeight = null;
+      else content.style.maxHeight = content.scrollHeight + "px";
+    });
+  }
 }
 
 function adjustTheme() {

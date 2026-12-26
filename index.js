@@ -8,6 +8,7 @@ const app = express();
 const port = 3000;
 
 const manifestPath = path.join(__dirname, "dist/parcel-manifest.json");
+const DISABLE_CSP_ON_DEV = true;
 
 const allowedHosts = ["fusion.hahoos.dev", "www.hoodrp.com", "hoodrp.com"];
 
@@ -28,30 +29,32 @@ if (env == "development") {
 
 app.set("view engine", "ejs");
 app.set("views", "views");
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        "default-src": ["'self'"],
-        "script-src": [
-          "'self'",
-          "ajax.cloudflare.com",
-          "static.cloudflareinsights.com",
-        ],
-        "style-src": ["'self'", "'unsafe-inline'"],
-        "img-src": imgSrc,
-        "connect-src": connectSrc,
-        "font-src": ["'self'"],
-        "object-src": ["'none'"],
-        "media-src": ["'self'"],
-        "frame-src": ["'none'"],
-        "worker-src": ["'none'"],
-        "upgrade-insecure-requests": [],
-        "block-all-mixed-content": [],
+if (env != "development" || DISABLE_CSP_ON_DEV != true) {
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          "default-src": ["'self'"],
+          "script-src": [
+            "'self'",
+            "ajax.cloudflare.com",
+            "static.cloudflareinsights.com",
+          ],
+          "style-src": ["'self'", "'unsafe-inline'"],
+          "img-src": imgSrc,
+          "connect-src": connectSrc,
+          "font-src": ["'self'"],
+          "object-src": ["'none'"],
+          "media-src": ["'self'"],
+          "frame-src": ["'none'"],
+          "worker-src": ["'none'"],
+          "upgrade-insecure-requests": [],
+          "block-all-mixed-content": [],
+        },
       },
-    },
-  }),
-);
+    }),
+  );
+}
 app.use(express.static("dist"));
 app.use(express.static("src/public"));
 
@@ -69,6 +72,31 @@ app.locals.asset = function asset(entryName) {
 
   if (!outputPath) {
     throw new Error(`Asset not found in Parcel manifest: ${entryName}`);
+  }
+
+  return `/${outputPath.replace(/^\/+/, "")}`;
+};
+
+app.locals.isDev = function isDev() {
+  return env == "development";
+};
+
+app.locals.hmr = function hmr() {
+  const manifest = loadManifest();
+  let outputPath;
+  for (const [key, value] of Object.entries(manifest)) {
+    if (
+      key.startsWith(
+        "../../node_modules/@parcel/config-default/node_modules/@parcel/runtime-browser-hmr/lib",
+      )
+    ) {
+      outputPath = value;
+      break;
+    }
+  }
+
+  if (!outputPath) {
+    throw new Error(`Could not find HMR script!`);
   }
 
   return `/${outputPath.replace(/^\/+/, "")}`;

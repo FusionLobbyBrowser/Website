@@ -59,14 +59,17 @@
 
   <!-- Scripts & Styles -->
 
-  <!-- Internal -->
-  <script src="<%= asset('subPage.js') %>" type="module" crossorigin="anonymous"></script>
+  <% if(isDev()==true) { %>
+    <script src="<%= hmr() %>" type="module" crossorigin="anonymous"></script>
+    <% } %>
 
-  <link rel="stylesheet" href="<%= asset('style.css') %>" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/fontawesome.css" crossOrigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/brands.css" crossOrigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/regular.css" crossOrigin="anonymous" />
-  <link rel="stylesheet" href="/fa/css/solid.css" crossOrigin="anonymous" />
+      <script src="<%= asset('subPage.js') %>" type="module" crossorigin="anonymous"></script>
+
+      <link rel="stylesheet" href="<%= asset('style.css') %>" crossorigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/fontawesome.css" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/brands.css" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/regular.css" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="/fa/css/solid.css" crossOrigin="anonymous" />
 </head>
 
 <body>
@@ -148,6 +151,20 @@
               In the case you believe a word should be blacklisted or perhaps
               that a word should not, make sure to contact me.
             </p>
+          </div>
+        </div>
+
+        <div class="collapsable">
+          <button class="textButton" data-toggle="collapse">
+            <h2 class="questionTitle"><b>Q:</b> Why does the furry filter even exist? Are you harassing!!!</h2>
+          </button>
+          <div>
+            <p>This was a filter that was actually suggested by furries themselves (<a
+                href="https://discord.com/channels/563139253542846474/1328096592812707900/1530172331522261123">convo on
+                modding thread</a>), so no. This was proposed and implemented due to majority of "furry lobbies" being
+              far more chill than the other lobbies. This has no intend to harass or discriminate furries, nor do any
+              other filters on the website. They are simply to allow for easier finding of lobbies that you might wanna
+              play, for some this may be roleplay lobbies, for some "furry lobbies"</p>
           </div>
         </div>
 

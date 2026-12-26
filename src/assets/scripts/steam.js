@@ -23,8 +23,10 @@ async function init() {
     HOST = "https://localhost:7073/";
   }
 
-  const self = await getSelf();
-  updateHTML(self);
+  let cachedSelf = localStorage.getItem("selfSteamSelf");
+  if (cachedSelf) updateHTML(JSON.parse(cachedSelf));
+
+  await getSelf();
 }
 
 function updateHTML(self) {
@@ -66,6 +68,7 @@ export function getAvatar(id) {
 export async function getSelf() {
   try {
     const self = await internal_getSelf();
+    localStorage.setItem("lastSteamSelf", JSON.stringify(self));
     updateHTML(self);
     return self;
   } catch (ex) {
